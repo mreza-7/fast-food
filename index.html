@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A&C | برگر گورمه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#14100d;
+    --panel:#20180f;
+    --panel-2:#2b2015;
+    --line: rgba(237,230,217,0.1);
+    --gold:#c9a15a;
+    --gold-dim: rgba(201,161,90,0.35);
+    --ember:#b23a2e;
+    --ember-bright:#d6543f;
+    --cream:#ede6d9;
+    --ash:#948a7c;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--void);
+    color:var(--cream);
+    font-family:'Vazirmatn', sans-serif;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:1;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 32px;}
+
+  header{
+    position:fixed; top:0; right:0; left:0; z-index:100;
+    background:rgba(20,16,13,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:18px 32px;}
+  .logotype{font-family:'Fraunces', serif; font-size:22px; font-weight:600; letter-spacing:0.5px; color:var(--cream);}
+  .logotype span{color:var(--gold);}
+  .nav-links{display:flex; gap:36px; font-size:14px; color:var(--ash);}
+  .nav-links a:hover{color:var(--gold);}
+  .nav-cart-btn{
+    border:1px solid var(--gold-dim); color:var(--gold); background:transparent;
+    padding:9px 20px; border-radius:2px; font-family:inherit; font-size:13px;
+    cursor:pointer; transition:all .25s ease; letter-spacing:.3px;
+  }
+  .nav-cart-btn:hover{background:var(--gold); color:var(--void);}
+
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; position:relative; padding:120px 24px 60px;
+  }
+  .ember-glow{
+    position:absolute; top:50%; left:50%;
+    width:640px; height:640px;
+    transform:translate(-50%,-58%);
+    background:radial-gradient(circle, rgba(178,58,46,0.35) 0%, rgba(178,58,46,0.12) 35%, transparent 70%);
+    filter:blur(10px);
+    animation:pulse 5s ease-in-out infinite;
+    z-index:0;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:0.7; transform:translate(-50%,-58%) scale(1);}
+    50%{opacity:1; transform:translate(-50%,-58%) scale(1.08);}
+  }
+  .eyebrow{
+    position:relative; z-index:2;
+    font-size:13px; letter-spacing:3px; color:var(--gold);
+    text-transform:uppercase; margin-bottom:22px;
+  }
+  .hero-logo{
+    position:relative; z-index:2;
+    font-family:'Fraunces', serif; font-weight:700;
+    font-size:clamp(72px, 14vw, 148px);
+    letter-spacing:2px; line-height:1;
+    color:var(--cream);
+  }
+  .hero-logo span{color:var(--ember-bright);}
+  .hero-sub{
+    position:relative; z-index:2;
+    max-width:480px; margin:26px auto 40px;
+    font-size:17px; color:var(--ash);
+  }
+  .cta-row{position:relative; z-index:2; display:flex; gap:16px; flex-wrap:wrap; justify-content:center;}
+  .btn-primary{
+    background:var(--ember); color:var(--cream);
+    padding:15px 36px; border-radius:2px; font-size:15px; font-weight:600;
+    border:1px solid var(--ember); cursor:pointer; transition:all .25s ease;
+  }
+  .btn-primary:hover{background:var(--ember-bright); border-color:var(--ember-bright);}
+  .btn-ghost{
+    padding:15px 36px; border-radius:2px; font-size:15px; font-weight:500;
+    border:1px solid var(--gold-dim); color:var(--gold); cursor:pointer; background:transparent;
+  }
+  .btn-ghost:hover{background:rgba(201,161,90,0.08);}
+
+  .scroll-hint{
+    position:relative; z-index:2; margin-top:70px;
+    font-size:12px; color:var(--ash); letter-spacing:1px;
+  }
+
+  section{position:relative; z-index:2; padding:110px 0;}
+  .section-head{margin-bottom:56px; text-align:center;}
+  .section-eyebrow{font-size:13px; letter-spacing:3px; color:var(--gold); text-transform:uppercase; margin-bottom:14px;}
+  .section-title{font-family:'Fraunces', serif; font-size:clamp(30px,4vw,46px); font-weight:600;}
+  .section-desc{color:var(--ash); max-width:520px; margin:16px auto 0; font-size:15px;}
+
+  .menu{background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .cat-tabs{display:flex; justify-content:center; gap:8px; margin-bottom:48px; flex-wrap:wrap;}
+  .cat-tab{
+    padding:10px 24px; font-size:14px; border:1px solid var(--line);
+    border-radius:2px; cursor:pointer; color:var(--ash); background:transparent;
+    font-family:inherit; transition:all .2s ease;
+  }
+  .cat-tab.active, .cat-tab:hover{border-color:var(--gold-dim); color:var(--gold);}
+
+  .menu-list{display:none; max-width:760px; margin:0 auto;}
+  .menu-list.active{display:block;}
+  .menu-item{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:20px;
+    padding:26px 0; border-bottom:1px dashed var(--line);
+  }
+  .menu-item:last-child{border-bottom:none;}
+  .item-name{font-family:'Fraunces', serif; font-size:20px; font-weight:600; margin-bottom:6px;}
+  .item-desc{font-size:14px; color:var(--ash); max-width:440px;}
+  .item-right{display:flex; flex-direction:column; align-items:flex-end; gap:10px; flex-shrink:0;}
+  .item-price{font-size:16px; color:var(--gold); font-weight:600; white-space:nowrap;}
+  .add-btn{
+    font-size:12px; padding:7px 14px; border:1px solid var(--gold-dim);
+    border-radius:2px; color:var(--gold); background:transparent; cursor:pointer;
+    font-family:inherit; transition:all .2s ease; white-space:nowrap;
+  }
+  .add-btn:hover{background:var(--gold); color:var(--void);}
+  .add-btn.added{background:var(--ember); border-color:var(--ember); color:var(--cream);}
+
+  .gallery-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .gallery-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:4px;
+    padding:24px; text-align:center;
+  }
+  .burger-svg{width:100%; height:auto; display:block;}
+  .gallery-label{margin-top:16px; font-size:15px; font-weight:600; color:var(--cream);}
+  @media (max-width:720px){
+    .gallery-grid{grid-template-columns:1fr;}
+  }
+
+  .order-panel{
+    max-width:520px; margin:0 auto;
+    background:var(--panel); border:1px solid var(--line); border-radius:4px;
+    padding:36px;
+  }
+  .cart-empty{text-align:center; color:var(--ash); font-size:14px; padding:30px 0;}
+  .cart-row{display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid var(--line); font-size:14px;}
+  .cart-row .qty-ctrl{display:flex; align-items:center; gap:10px;}
+  .qty-ctrl button{
+    width:24px; height:24px; border-radius:50%; border:1px solid var(--gold-dim);
+    background:transparent; color:var(--gold); cursor:pointer; font-size:14px; line-height:1;
+  }
+  .cart-total{display:flex; justify-content:space-between; padding-top:22px; margin-top:6px; font-size:17px; font-weight:700;}
+  .cart-total span:last-child{color:var(--gold);}
+  .checkout-btn{width:100%; margin-top:26px;}
+  .checkout-note{font-size:12px; color:var(--ash); text-align:center; margin-top:14px;}
+
+  .loc-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;}
+  .loc-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:34px;
+  }
+  .loc-row{display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--line);}
+  .loc-row:last-child{border-bottom:none;}
+  .loc-label{font-size:12px; letter-spacing:1px; color:var(--gold); text-transform:uppercase; min-width:90px;}
+  .loc-value{font-size:14px; color:var(--cream);}
+  .map-mock{
+    position:relative; height:340px; border-radius:4px; overflow:hidden;
+    background:var(--panel-2); border:1px solid var(--line);
+  }
+  .map-grid{position:absolute; inset:0; background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:36px 36px;}
+  .map-pin{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-100%);
+    width:26px; height:26px; border-radius:50% 50% 50% 0; background:var(--ember);
+    transform-origin:bottom center; rotate:-45deg;
+    box-shadow:0 0 0 6px rgba(178,58,46,0.18);
+  }
+
+  footer{
+    border-top:1px solid var(--line); padding:44px 0; text-align:center;
+    color:var(--ash); font-size:13px;
+  }
+  footer .logotype{display:block; margin-bottom:10px; justify-content:center;}
+
+  @media (max-width:720px){
+    .loc-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .menu-item{flex-direction:column;}
+    .item-right{flex-direction:row; align-items:center; width:100%; justify-content:space-between;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logotype">A<span>&amp;</span>C</div>
+    <div class="nav-links">
+      <a href="#menu">منو</a>
+      <a href="#order">سفارش آنلاین</a>
+      <a href="#location">موقعیت مکانی</a>
+    </div>
+    <button class="nav-cart-btn" onclick="document.getElementById('order').scrollIntoView()">سبد سفارش (<span id="cart-count-nav">0</span>)</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="ember-glow"></div>
+  <div class="eyebrow">برگرفروشی گورمه</div>
+  <div class="hero-logo">A<span>&amp;</span>C</div>
+  <p class="hero-sub">گوشت درجه‌یک، طعم اصیل افغانی، و مزه‌ای که هر بار به یادش می‌افتید. برگر را از نو تعریف کرده‌ایم.</p>
+  <div class="cta-row">
+    <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView()">مشاهده منو</button>
+    <button class="btn-ghost" onclick="document.getElementById('order').scrollIntoView()">سفارش آنلاین</button>
+  </div>
+  <div class="scroll-hint">برای دیدن منو پایین بروید ↓</div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">منوی ما</div>
+      <div class="section-title">طعم اصیل، دستور خانگی</div>
+      <p class="section-desc">هر آیتم منو با مواد اولیه‌ی تازه و دستور پخت اختصاصی آشپزخانه‌ی A&amp;C تهیه می‌شود.</p>
+    </div>
+
+    <div class="cat-tabs">
+      <button class="cat-tab active" data-cat="burgers">برگرهای امضا</button>
+      <button class="cat-tab" data-cat="sides">پیش‌غذا و همراه</button>
+      <button class="cat-tab" data-cat="drinks">انرژی‌زا</button>
+    </div>
+
+    <div class="menu-list active" data-cat="burgers">
+      <div class="menu-item" data-id="b1" data-price="250">
+        <div>
+          <div class="item-name">برگر کلاسیک A&amp;C</div>
+          <div class="item-desc">گوشت گوساله ۲۰۰ گرمی، پنیر چدار آب‌شده، پیاز کاراملی، سس مخصوص خانه</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">۲۵۰ افغانی</div>
+          <button class="add-btn" onclick="addToCart(this,'برگر کلاسیک A&amp;C',250)">افزودن به سفارش</button>
+        </div>
+      </div>
+      <div class="menu-item" data-id="b2" data-price="320">
+        <div>
+          <div class="item-name">برگر ترافل و قارچ</div>
+          <div class="item-desc">گوشت گاو مرغوب، سس ترافل خانگی، قارچ سوته، پنیر گروی‌یر</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">۳۲۰ افغانی</div>
+          <button class="add-btn" onclick="addToCart(this,'برگر ترافل و قارچ',320)">افزودن به سفارش</button>
+        </div>
+      </div>
+      <div class="menu-item" data-id="b3" data-price="300">
+        <div>
+          <div class="item-name">برگر دوقلوی مخصوص</div>
+          <div class="item-desc">دو لایه گوشت آبدار، بیکن کاراملی، سس باربیکیوی تند</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">۳۰۰ افغانی</div>
+          <button class="add-btn" onclick="addToCart(this,'برگر دوقلوی مخصوص',300)">افزودن به سفارش</button>
+        </div>
+      </div>
+      <div class="menu-item" data-id="b4" data-price="220">
+        <div>
+          <div class="item-name">برگر مرغ کبابی زعفرانی</div>
+          <div class="item-desc">سینه مرغ مرینیت‌شده با زعفران و لیمو، سس ماست و سیر</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">۲۲۰ افغانی</div>
+          <button class="add-btn" onclick="addToCart(this,'برگر مرغ کبابی زعفرانی',220)">افزودن به سفارش</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-list" data-cat="sides">
+      <div class="menu-item">
+        <div>
+          <div class="item-name">سیب‌زمینی ترافل</div>
+          <div class="item-desc">با پودر پارمزان و روغن ترافل</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">۱۲۰ افغانی</div>
+          <button class="add-btn" onclick="addToCart(this,'سیب‌زمینی ترافل',120)">افزودن به سفارش</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">حلقه پیاز کاراملی</div>
+          <div class="item-desc">سرخ‌شده در خمیر مخصوص و سس عسل‌خردل</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">۱۰۰ افغانی</div>
+          <button class="add-btn" onclick="addToCart(this,'حلقه پیاز کاراملی',100)">افزودن به سفارش</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">سالاد کلم بنفش</div>
+          <div class="item-desc">با سس والنات و آجیل برشته</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">۹۰ افغانی</div>
+          <button class="add-btn" onclick="addToCart(this,'سالاد کلم بنفش',90)">افزودن به سفارش</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-list" data-cat="drinks">
+      <div class="menu-item">
+        <div>
+          <div class="item-name">انرژی‌زا A&amp;C کلاسیک</div>
+          <div class="item-desc">سرد و آماده، همراه بهترین انتخاب برای کنار برگر</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">۸۰ افغانی</div>
+          <button class="add-btn" onclick="addToCart(this,'انرژی‌زا A&amp;C کلاسیک',80)">افزودن به سفارش</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">انرژی‌زا سیب‌ترش</div>
+          <div class="item-desc">طعم تند و خنک، مناسب روزهای گرم کابل</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">۹۰ افغانی</div>
+          <button class="add-btn" onclick="addToCart(this,'انرژی‌زا سیب‌ترش',90)">افزودن به سفارش</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">انرژی‌زا انبه و پشن‌فروت</div>
+          <div class="item-desc">میوه‌ای و شیرین، طرفدار پروپاقرص جوان‌ها</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">۹۰ افغانی</div>
+          <button class="add-btn" onclick="addToCart(this,'انرژی‌زا انبه و پشن‌فروت',90)">افزودن به سفارش</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">طرح اختصاصی</div>
+      <div class="section-title">برگرهای به‌سبک افغانی</div>
+      <p class="section-desc">نان به‌جای باگت گرد، به‌شکل نان افغانی کشیده و پُف‌دار پخته می‌شود.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-card">
+        <svg viewBox="0 0 300 220" class="burger-svg">
+          <ellipse cx="150" cy="52" rx="118" ry="34" fill="#d9a856"/>
+          <ellipse cx="150" cy="46" rx="118" ry="30" fill="#e8bd72"/>
+          <circle cx="95" cy="34" r="3" fill="#f4e2b8"/>
+          <circle cx="130" cy="26" r="3" fill="#f4e2b8"/>
+          <circle cx="168" cy="30" r="3" fill="#f4e2b8"/>
+          <circle cx="205" cy="38" r="3" fill="#f4e2b8"/>
+          <circle cx="150" cy="22" r="3" fill="#f4e2b8"/>
+          <path d="M32 78 Q60 62 90 78 Q120 62 150 78 Q180 62 210 78 Q240 62 268 78 L268 92 L32 92 Z" fill="#6f9a3f"/>
+          <rect x="40" y="92" width="220" height="14" rx="7" fill="#c9403a"/>
+          <rect x="34" y="108" width="232" height="30" rx="10" fill="#8a5a34"/>
+          <rect x="34" y="108" width="232" height="8" rx="4" fill="#a8703f"/>
+          <rect x="46" y="140" width="208" height="12" rx="6" fill="#e8c25a"/>
+          <ellipse cx="150" cy="176" rx="128" ry="30" fill="#c9a15a"/>
+          <ellipse cx="150" cy="172" rx="128" ry="26" fill="#dcb56b"/>
+        </svg>
+        <div class="gallery-label">برگر کلاسیک A&amp;C</div>
+      </div>
+      <div class="gallery-card">
+        <svg viewBox="0 0 300 220" class="burger-svg">
+          <ellipse cx="150" cy="52" rx="118" ry="34" fill="#d9a856"/>
+          <ellipse cx="150" cy="46" rx="118" ry="30" fill="#e8bd72"/>
+          <circle cx="100" cy="32" r="3" fill="#f4e2b8"/>
+          <circle cx="140" cy="24" r="3" fill="#f4e2b8"/>
+          <circle cx="180" cy="30" r="3" fill="#f4e2b8"/>
+          <circle cx="215" cy="40" r="3" fill="#f4e2b8"/>
+          <path d="M34 80 Q70 96 108 80 Q144 96 180 80 Q216 96 252 80 L266 82 L266 96 L34 96 Z" fill="#b98a3e"/>
+          <rect x="36" y="96" width="228" height="32" rx="10" fill="#c98a3c"/>
+          <ellipse cx="150" cy="120" rx="60" ry="8" fill="#8a5a34"/>
+          <rect x="48" y="128" width="204" height="12" rx="6" fill="#e8c25a"/>
+          <ellipse cx="150" cy="176" rx="128" ry="30" fill="#c9a15a"/>
+          <ellipse cx="150" cy="172" rx="128" ry="26" fill="#dcb56b"/>
+        </svg>
+        <div class="gallery-label">برگر ترافل و قارچ</div>
+      </div>
+      <div class="gallery-card">
+        <svg viewBox="0 0 300 220" class="burger-svg">
+          <ellipse cx="150" cy="48" rx="118" ry="32" fill="#d9a856"/>
+          <ellipse cx="150" cy="42" rx="118" ry="28" fill="#e8bd72"/>
+          <circle cx="105" cy="30" r="3" fill="#f4e2b8"/>
+          <circle cx="150" cy="20" r="3" fill="#f4e2b8"/>
+          <circle cx="195" cy="30" r="3" fill="#f4e2b8"/>
+          <path d="M32 74 Q60 58 90 74 Q120 58 150 74 Q180 58 210 74 Q240 58 268 74 L268 86 L32 86 Z" fill="#6f9a3f"/>
+          <rect x="38" y="86" width="224" height="16" rx="8" fill="#e8c25a"/>
+          <rect x="34" y="102" width="232" height="24" rx="10" fill="#b23a2e"/>
+          <rect x="34" y="126" width="232" height="24" rx="10" fill="#8a5a34"/>
+          <rect x="46" y="150" width="208" height="12" rx="6" fill="#e8c25a"/>
+          <ellipse cx="150" cy="184" rx="128" ry="28" fill="#c9a15a"/>
+          <ellipse cx="150" cy="180" rx="128" ry="24" fill="#dcb56b"/>
+        </svg>
+        <div class="gallery-label">برگر دوقلوی مخصوص</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">سفارش آنلاین</div>
+      <div class="section-title">سبد سفارش شما</div>
+      <p class="section-desc">آیتم‌ها را از منو انتخاب کنید و سفارش را مستقیم روی واتساپ ارسال کنید.</p>
+    </div>
+    <div class="order-panel">
+      <div id="cart-body">
+        <div class="cart-empty" id="cart-empty-msg">سبد سفارش شما خالی است. از منو چیزی اضافه کنید.</div>
+      </div>
+      <div class="cart-total" id="cart-total-row" style="display:none;">
+        <span>جمع کل</span>
+        <span id="cart-total-value">۰ افغانی</span>
+      </div>
+      <button class="btn-primary checkout-btn" id="checkout-btn" style="display:none;" onclick="checkout()">ارسال سفارش در واتساپ</button>
+      <div class="checkout-note" id="checkout-note" style="display:none;"></div>
+    </div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">پیدامون کنید</div>
+      <div class="section-title">موقعیت مکانی</div>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-card">
+        <div class="loc-row">
+          <div class="loc-label">آدرس</div>
+          <div class="loc-value">کابل، افغانستان، ناحیه ۵، سرک چهل متره</div>
+        </div>
+        <div class="loc-row">
+          <div class="loc-label">ساعت کار</div>
+          <div class="loc-value">هر روز هفته، ۱۲:۰۰ ظهر تا ۱۲:۰۰ شب</div>
+        </div>
+        <div class="loc-row">
+          <div class="loc-label">تلفن</div>
+          <div class="loc-value" dir="ltr" style="text-align:right;">0776 641 655</div>
+        </div>
+        <div class="loc-row">
+          <div class="loc-label">واتساپ</div>
+          <div class="loc-value">سفارش‌ها مستقیم از همین شماره روی واتساپ گرفته می‌شود</div>
+        </div>
+      </div>
+      <div class="map-mock">
+        <div class="map-grid"></div>
+        <div class="map-pin"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logotype" style="display:flex; justify-content:center;">A<span style="color:var(--gold);">&amp;</span>C</div>
+  <div>برگرفروشی گورمه &middot; کابل، افغانستان</div>
+  <div style="margin-top:8px;">© تمامی حقوق محفوظ است</div>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.cat-tab');
+  const lists = document.querySelectorAll('.menu-list');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const cat = tab.dataset.cat;
+      lists.forEach(l => l.classList.toggle('active', l.dataset.cat === cat));
+    });
+  });
+
+  let cart = {};
+
+  function toPersianDigits(num){
+    const fa = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+    return String(num).replace(/\d/g, d => fa[d]);
+  }
+  function formatToman(num){
+    return toPersianDigits(num.toLocaleString('en-US')) + ' افغانی';
+  }
+  const WHATSAPP_NUMBER = '93776641655';
+
+  function addToCart(btn, name, price){
+    if(!cart[name]) cart[name] = { price, qty: 0 };
+    cart[name].qty += 1;
+    btn.textContent = 'اضافه شد ✓';
+    btn.classList.add('added');
+    setTimeout(() => {
+      btn.textContent = 'افزودن به سفارش';
+      btn.classList.remove('added');
+    }, 900);
+    renderCart();
+  }
+
+  function changeQty(name, delta){
+    if(!cart[name]) return;
+    cart[name].qty += delta;
+    if(cart[name].qty <= 0) delete cart[name];
+    renderCart();
+  }
+
+  function renderCart(){
+    const body = document.getElementById('cart-body');
+    const totalRow = document.getElementById('cart-total-row');
+    const checkoutBtn = document.getElementById('checkout-btn');
+    const names = Object.keys(cart);
+    const cartCountNav = document.getElementById('cart-count-nav');
+    const totalItems = names.reduce((s,n) => s + cart[n].qty, 0);
+    cartCountNav.textContent = toPersianDigits(totalItems);
+
+    if(names.length === 0){
+      body.innerHTML = '<div class="cart-empty" id="cart-empty-msg">سبد سفارش شما خالی است. از منو چیزی اضافه کنید.</div>';
+      totalRow.style.display = 'none';
+      checkoutBtn.style.display = 'none';
+      return;
+    }
+
+    let total = 0;
+    body.innerHTML = names.map(name => {
+      const item = cart[name];
+      const lineTotal = item.price * item.qty;
+      total += lineTotal;
+      return `<div class="cart-row">
+        <span>${name}</span>
+        <div class="qty-ctrl">
+          <button onclick="changeQty('${name}',-1)">−</button>
+          <span>${toPersianDigits(item.qty)}</span>
+          <button onclick="changeQty('${name}',1)">+</button>
+        </div>
+        <span style="color:var(--gold); min-width:110px; text-align:left;">${formatToman(lineTotal)}</span>
+      </div>`;
+    }).join('');
+
+    document.getElementById('cart-total-value').textContent = formatToman(total);
+    totalRow.style.display = 'flex';
+    checkoutBtn.style.display = 'block';
+    document.getElementById('checkout-note').style.display = 'none';
+  }
+
+  function checkout(){
+    const names = Object.keys(cart);
+    if(names.length === 0) return;
+    let total = 0;
+    let lines = names.map(name => {
+      const item = cart[name];
+      const lineTotal = item.price * item.qty;
+      total += lineTotal;
+      return `- ${name} x${item.qty} = ${lineTotal} افغانی`;
+    });
+    const message = `سلام، می‌خوام این سفارش رو از A&C ثبت کنم:\n${lines.join('\n')}\n\nجمع کل: ${total} افغانی`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+
+    const note = document.getElementById('checkout-note');
+    note.textContent = 'سفارش شما در واتساپ باز شد. برای تکمیل، پیام را ارسال کنید.';
+    note.style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
